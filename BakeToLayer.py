@@ -1659,6 +1659,8 @@ class YToggleOtherObjectsVisibility(bpy.types.Operator):
 
         return {'FINISHED'}
 
+#WIP
+
 classes = (
     YBakeToLayer,
     YBakeEntityToImage,

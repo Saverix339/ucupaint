@@ -426,6 +426,7 @@ bake_type_items = (
     ('OTHER_OBJECT_NORMAL', 'Other Objects Normal', 'Other object\'s normal'),
     ('OTHER_OBJECT_EMISSION', 'Other Objects Color', 'Other object\'s color'),
     ('OTHER_OBJECT_CHANNELS', 'Other Objects Channels', 'Other object\'s Ucupaint channels'),
+    ('OTHER_OBJECT_MULTIPLE', 'Multiple Bake', 'Multiple channel bake from other objects'),
 
     ('SELECTED_VERTICES', 'Selected Vertices/Edges/Faces', ''),
 
@@ -477,7 +478,7 @@ bake_type_labels = {
     'OTHER_OBJECT_NORMAL': 'Other Objects Normal',
     'OTHER_OBJECT_EMISSION': 'Other Objects Color',
     'OTHER_OBJECT_CHANNELS': 'Other Objects Channels',
-
+    'OTHER_OBJECT_MULTIPLE': 'Other Objects Multi-Bake',
     'SELECTED_VERTICES': 'Selected Vertices',
 
     'FLOW': 'Flow',
@@ -505,6 +506,7 @@ bake_type_suffixes = {
     'OTHER_OBJECT_NORMAL': 'OO Normal',
     'OTHER_OBJECT_EMISSION': 'OO Color',
     'OTHER_OBJECT_CHANNELS': 'OO Channel',
+    'OTHER_OBJECT_MULTIPLE': 'OO Multi-Bake',
 
     'SELECTED_VERTICES': 'Selected Vertices',
 
