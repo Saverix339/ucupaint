@@ -75,6 +75,7 @@ else:
     if is_available('.addon_updater_ops'): from . import addon_updater_ops
     if is_available('.Test'): from . import Test
     if is_available('.psd_io'): from . import psd_io
+    from . import multibakeProject
 
 import bpy
 
@@ -119,6 +120,7 @@ def register():
     preview_mode.register()
     Bake.register()
     BakeToLayer.register()
+    multibakeProject.register()
     Root.register()
     versioning.register()
     if 'addon_updater_ops' in globals(): addon_updater_ops.register()
@@ -154,6 +156,7 @@ def unregister():
     preview_mode.unregister()
     Bake.unregister()
     BakeToLayer.unregister()
+    multibakeProject.unregister()
     Root.unregister()
     versioning.unregister()
     if 'addon_updater_ops' in globals(): addon_updater_ops.unregister()
