@@ -25,18 +25,20 @@ class YBakeProject(bpy.types.PropertyGroup):
 
 class YBakeProjectPopover(bpy.types.UIList):
     bl_idname = 'Y_UL_bake_project_objects'
-    def draw_item(self, context, layout, data, item, icon, active_data, active_propname):
+    def draw_item(self, context, layout, data, item, icon, active_data, active_propname, index):
         row = layout.row(align=True)
         row.prop(item, "object", text="", emboss=False, icon='OBJECT_DATA')
 
 class YBakeProjectTab(bpy.types.Panel):
+    bl_idname = "wm.y_multibake_project"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_label = 'Bake Project'
     bl_ui_units_x = 16
     def draw(self, context):
         layout = self.layout
-        project = context.scene.yp_bake_project
+        node_tree = get_active_ypaint_node().node_tree
+        project = node_tree.yp_bake_project
         self.draw_bakeproj_ui(layout, project)
 
     def draw_bakeproj_ui(self, layout: UILayout | None, project):
@@ -58,6 +60,7 @@ class YBakeProjectTab(bpy.types.Panel):
     @classmethod
     def poll(cls, context):
         return get_active_ypaint_node()
+
 
 classes = (
     YBakeProjectObject,

@@ -6942,17 +6942,17 @@ def draw_new_bake_as_layer_menu(layout):
         c.target_type = 'LAYER'
         c.overwrite_current = False
 
-        c = layout.operator("wm.y_bake_to_layer", text='Other Objects Multiple')
-        c.type = 'OTHER_OBJECT_MULTIPLE'
-        c.target_type = 'LAYER'
-        c.overwrite_current = False
+        # c = layout.operator("wm.y_bake_to_layer", text='Other Objects Multiple')
+        # c.type = 'OTHER_OBJECT_MULTIPLE'
+        # c.target_type = 'LAYER'
+        # c.overwrite_current = False
 
     layout.separator()
 
-    c = layout.operator("wm.y_bake_to_layer", text='Selected Vertices')
-    c.type = 'SELECTED_VERTICES'
-    c.target_type = 'LAYER'
-    c.overwrite_current = False
+    # c = layout.operator("wm.y_multibake_project", text='Selected Vertices')
+    # c.type = 'SELECTED_VERTICES'
+    # c.target_type = 'LAYER'
+    # c.overwrite_current = False
 
     ypup = get_user_preferences()
     if ypup.show_experimental:
@@ -6962,6 +6962,8 @@ def draw_new_bake_as_layer_menu(layout):
         c.type = 'FLOW'
         c.target_type = 'LAYER'
         c.overwrite_current = False
+def draw_new_multibake_project_menu(layout):
+    c = layout.operator("wm.y_multibake_project", text='Selected Vertices')
 
 class YNewImageLayerMenu(bpy.types.Menu):
     bl_idname = "NODE_MT_y_new_image_layer_menu"
@@ -7047,6 +7049,18 @@ class YNewBakeAsLayerMenu(bpy.types.Menu):
     def draw(self, context):
         draw_new_bake_as_layer_menu(self.layout)
 
+class YNewMultibakeProjectMenu(bpy.types.Menu):
+    bl_idname = "NODE_MT_y_new_multibake_project_menu"
+    bl_description = 'Add New Multibake Project'
+    bl_label = "New Multibake Project Menu"
+
+    @classmethod
+    def poll(cls, context):
+        return get_active_ypaint_node()
+
+    def draw(self, context):
+        draw_new_multibake_project_menu(self.layout)
+
 class YNewLayerMenu(bpy.types.Menu):
     bl_idname = "NODE_MT_y_new_layer_menu"
     bl_description = 'Add New Layer'
@@ -7118,6 +7132,10 @@ class YNewLayerMenu(bpy.types.Menu):
             col = row.column()
             col.label(text='Bake as Layer:')
             draw_new_bake_as_layer_menu(col)
+
+            col = row.column()
+            col.label(text='Multibake Project:')
+            draw_new_multibake_project_menu(col)
 
 class YBakedImageMenu(bpy.types.Menu):
     bl_idname = "NODE_MT_y_baked_image_menu"
@@ -9238,6 +9256,7 @@ classes.extend([
     YNewGeneratedLayerMenu,
     YNewAdjustmentLayerMenu,
     YNewBakeAsLayerMenu,
+    YNewMultibakeProjectMenu,
     YBakeTargetMenu,
     YBakeListSpecialMenu,
     YBakedImageMenu,

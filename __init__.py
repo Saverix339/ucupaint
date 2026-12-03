@@ -55,6 +55,7 @@ if "bpy" in locals():
     importlib.reload(preview_mode)
     importlib.reload(Bake)
     importlib.reload(BakeToLayer)
+    importlib.reload(multibakeProject)
     importlib.reload(Root)
     importlib.reload(versioning)
     if 'addon_updater_ops' in locals(): importlib.reload(addon_updater_ops)
